@@ -1,15 +1,16 @@
-mport streamlit as st
+import streamlit as st
 import pandas as pd
 
 st.title("UAC Dashboard")
 
-df = pd.read_csv("data.csv")
+file = st.file_uploader("Upload CSV", type=["csv"])
 
-df['Date'] = pd.to_datetime(df['Date'])
-df = df.sort_values('Date')
+if file:
+    df = pd.read_csv(file)
 
-df['Total_Load'] = df['Children in CBP custody'] + df['Children in HHS Care']
-df['Net_Intake'] = df['Children transferred out of CBP custody'] - df['Children discharged from HHS Care']
+    df['Date'] = pd.to_datetime(df['Date'])
 
-st.line_chart(df.set_index('Date')['Total_Load'])
-st.line_chart(df.set_index('Date')['Net_Intake'])
+    st.line_chart(df['Children in HHS Care'])
+
+else:
+    st.write("Please upload CSV")
